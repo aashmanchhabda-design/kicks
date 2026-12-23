@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-tyrian: #1A0B2E;
+  --color-tyrian-deep: #0D0517;
+  --color-navy: #0A1128;
+  --color-navy-deep: #050814;
+  --color-gilt: #D4AF37;
+  --color-gilt-muted: #C5A059;
+  --color-malachite: #06231A;
+  --color-malachite-deep: #02120D;
+  --color-burgundy: #2E0814;
+  --color-burgundy-deep: #19040B;
+  --color-alabaster: #F4F1EA;
+}
+
+@layer base {
+  html {
+    background-color: #050814;
+    color: #F4F1EA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Optical compensation for light body copy on royal dark canvases */
+  body {
+    letter-spacing: 0.01em;
+  }
+
+  /* Custom refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050814;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.25);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.5);
+  }
+}
+
+/* Custom hairline blueprint grid for patent plates and sole lab */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(10, 17, 40, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 17, 40, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Range input royal gilt styling */
+input[type="range"].gilt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(244, 241, 234, 0.14);
+  height: 3px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].gilt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #D4AF37;
+  border: 2px solid #050814;
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].gilt-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].gilt-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #D4AF37;
+  border: 2px solid #050814;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

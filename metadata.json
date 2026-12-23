@@ -1,0 +1,8 @@
+{
+  "name": "Remix The Footwear Pantheon \u0026 Catalogue",
+  "description": "The living museum-grade digital footwear catalogue, heritage archive, and biomechanical sole laboratory uniting Nike, Adidas, Puma, Golden Goose, and Comet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
